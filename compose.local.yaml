@@ -99,24 +99,6 @@ services:
       retries: 3
       start_period: 40s
 
-  sandbox:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: sandbox:26.13.0
-    container_name: sandbox
-    restart: unless-stopped
-    command: sleep infinity
-    environment:
-      OPENCODE_SERVER_USERNAME: ${OPENCODE_SERVER_USERNAME}
-      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}
-    ports:
-      - "4096:4096"
-    working_dir: /workspace
-    volumes:
-      - ${HOST_WORKSPACES_PATH}:/workspace
-      - sandbox_data:/root
-
 networks:
   default:
     name: infrastructure
@@ -129,4 +111,3 @@ volumes:
   mongodb_data:
   redis_data:
   rustfs_data:
-  sandbox_data:

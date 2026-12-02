@@ -147,28 +147,6 @@ services:
       traefik.http.routers.rustfs-s3.service: rustfs-s3-svc
       traefik.http.services.rustfs-s3-svc.loadbalancer.server.port: "9000"
 
-  sandbox:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: sandbox:26.13.0
-    container_name: sandbox
-    restart: unless-stopped
-    command: sleep infinity
-    working_dir: /workspace
-    environment:
-      OPENCODE_SERVER_USERNAME: ${OPENCODE_SERVER_USERNAME}
-      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD}
-    volumes:
-      - ${HOST_WORKSPACES_PATH}:/workspace
-      - sandbox_data:/root
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.opencode.rule: "Host(`opencode.${DOMAIN}`)"
-      traefik.http.routers.opencode.entrypoints: websecure
-      traefik.http.routers.opencode.tls.certresolver: le
-      traefik.http.services.opencode.loadbalancer.server.port: "4096"
-
 networks:
   default:
     name: infrastructure
@@ -182,4 +160,3 @@ volumes:
   mongodb_data:
   redis_data:
   rustfs_data:
-  sandbox_data:
